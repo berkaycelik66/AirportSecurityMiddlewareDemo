@@ -15,7 +15,7 @@
 
             context.Response.ContentType = "text/plain; charset=utf-8";
 
-            if (context.Request.Query.ContainsKey("dangerousItem"))
+            if (context.Request.Query["dangerousItem"] == "true")
             {
                 await context.Response.WriteAsync("Yasaklı eşya tespit edildi! Uçağa binemezsiniz.");
                 return;

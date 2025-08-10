@@ -15,7 +15,7 @@
 
             context.Response.ContentType = "text/plain; charset=utf-8";
 
-            if (context.Request.Query.ContainsKey("restrictedItem"))
+            if (context.Request.Query["restrictedItem"] == "true")
             {
                 await context.Response.WriteAsync("Yasaklı ürün beyan edildi! Uçağa binemezsiniz.");
                 return;

@@ -15,9 +15,9 @@
 
             context.Response.ContentType = "text/plain; charset=utf-8";
 
-            if (!context.Request.Query.ContainsKey("passport"))
+            if (context.Request.Query["passport"] != "true")
             {
-                await context.Response.WriteAsync("Pasaport bulunamadı! Uçağa binemezsiniz.");
+                await context.Response.WriteAsync("Pasaport bulunamadı! Uçağa binemezsiniz.\n");
                 return;
             }
 
